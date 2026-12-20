@@ -16,7 +16,9 @@ export async function generateInstagramContent(
   const FIXED_HASHTAGS = ["穂乃味", "給食", "介護施設", "大阪", "泉南"];
 
   const response = await openai.chat.completions.create({
-    model: "gpt-4o",
+    model: "gpt-6-luna",
+    // 既定は推論あり（medium）。gpt-4o と同じ「推論なし」で使う。SDK v4 の型に none が無いため型だけ合わせる
+    reasoning_effort: "none" as unknown as OpenAI.ReasoningEffort,
     messages: [
       {
         role: "system",
@@ -50,7 +52,7 @@ export async function generateInstagramContent(
         ],
       },
     ],
-    max_tokens: 500,
+    max_completion_tokens: 500,
     response_format: { type: "json_object" },
   });
 
